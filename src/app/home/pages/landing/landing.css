@@ -1,0 +1,397 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --vino: #7b1028;
+  --vino-dark: #5a0b1c;
+  --dorado: #e8a020;
+  --blanco: #ffffff;
+  --gris-claro: #f5f5f5;
+  --gris-texto: #666666;
+  --texto-oscuro: #1a1a1a;
+}
+
+/* NAVBAR */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2.5rem;
+  background: var(--vino);
+  color: var(--blanco);
+}
+
+.logo-text {
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.navbar-links {
+  display: flex;
+  gap: 2rem;
+}
+
+.navbar-links a {
+  color: var(--blanco);
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  border-bottom: 2px solid var(--blanco);
+  padding-bottom: 2px;
+}
+
+/* HERO */
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--vino);
+  padding: 20rem;
+  gap: 2rem;
+  min-height: 85vh;
+}
+
+.hero-left {
+  flex: 1;
+  color: var(--blanco);
+  max-width: 560px;
+}
+
+.campus-badge {
+  display: inline-block;
+  background: var(--dorado);
+  color: var(--texto-oscuro);
+  padding: 0.35rem 1rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+}
+
+.hero-title {
+  font-size: 2.6rem;
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 1.2rem;
+}
+
+.hero-accent {
+  color: var(--dorado);
+}
+
+.hero-subtitle {
+  font-size: 1rem;
+  line-height: 1.7;
+  opacity: 0.9;
+  margin-bottom: 2rem;
+  max-width: 460px;
+}
+
+.btn-outline {
+  border: 2px solid var(--blanco);
+  background: transparent;
+  color: var(--blanco);
+  padding: 0.75rem 2rem;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-outline:hover {
+  background: var(--blanco);
+  color: var(--vino);
+}
+
+/* LOGIN CARD */
+.hero-right {
+  flex: 0 0 420px;
+}
+
+.login-card {
+  background: var(--blanco);
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+}
+
+.login-card h2 {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--texto-oscuro);
+  margin-bottom: 0.3rem;
+}
+
+.login-subtitle {
+  font-size: 0.85rem;
+  color: var(--gris-texto);
+  margin-bottom: 1.2rem;
+}
+
+.perfil-selector {
+  display: flex;
+  border: 2px solid var(--vino);
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 1.2rem;
+}
+
+.perfil-selector button {
+  flex: 1;
+  padding: 0.6rem;
+  border: none;
+  background: transparent;
+  color: var(--vino);
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.perfil-selector button.active {
+  background: var(--vino);
+  color: var(--blanco);
+}
+
+.form-group {
+  margin-bottom: 1rem;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--gris-texto);
+  margin-bottom: 0.4rem;
+  letter-spacing: 0.5px;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1.5px solid #ddd;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.form-group input:focus {
+  border-color: var(--vino);
+}
+
+.btn-primary {
+  width: 100%;
+  padding: 0.85rem;
+  background: var(--vino);
+  color: var(--blanco);
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 0.5rem;
+  transition: background 0.2s;
+}
+
+.btn-primary:hover {
+  background: var(--vino-dark);
+}
+
+.login-note {
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--gris-texto);
+  margin-top: 0.8rem;
+}
+
+/* SALAS */
+.salas-section {
+  padding: 4rem 2.5rem;
+  background: var(--blanco);
+}
+
+.section-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--vino);
+  letter-spacing: 1px;
+  margin-bottom: 0.5rem;
+}
+
+.section-title {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--texto-oscuro);
+  margin-bottom: 0.5rem;
+}
+
+.section-subtitle {
+  font-size: 0.95rem;
+  color: var(--gris-texto);
+  margin-bottom: 2rem;
+}
+
+.salas-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.sala-card {
+  border: 1.5px solid #e0e0e0;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.sala-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: var(--vino);
+  color: var(--blanco);
+  padding: 1rem 1.2rem;
+}
+
+.sala-icon {
+  font-size: 1.8rem;
+}
+
+.sala-header h3 {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.sala-header span {
+  font-size: 0.8rem;
+  opacity: 0.85;
+}
+
+.sala-card ul {
+  list-style: none;
+  padding: 1.2rem;
+}
+
+.sala-card ul li {
+  padding: 0.4rem 0;
+  font-size: 0.9rem;
+  color: var(--texto-oscuro);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.sala-card ul li::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--vino);
+  flex-shrink: 0;
+}
+
+/* PROCESO */
+.proceso-section {
+  padding: 4rem 2.5rem;
+  background: var(--gris-claro);
+}
+
+.pasos-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.2rem;
+}
+
+.paso-card {
+  background: var(--blanco);
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.paso-numero {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--vino);
+  color: var(--blanco);
+  font-weight: 800;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.8rem;
+}
+
+.paso-card h4 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--texto-oscuro);
+  margin-bottom: 0.5rem;
+}
+
+.paso-card p {
+  font-size: 0.85rem;
+  color: var(--gris-texto);
+  line-height: 1.5;
+}
+
+/* FOOTER */
+.footer {
+  background: var(--vino-dark);
+  color: var(--blanco);
+  padding: 2.5rem 2.5rem 1.5rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+
+.footer-left h3 {
+  font-size: 1.1rem;
+  font-weight: 800;
+  margin-bottom: 0.4rem;
+}
+
+.footer-left p {
+  font-size: 0.85rem;
+  opacity: 0.8;
+  line-height: 1.8;
+}
+
+.footer-right {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.footer-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  opacity: 0.6;
+  margin-bottom: 0.3rem;
+}
+
+.footer-right a {
+  color: var(--blanco);
+  text-decoration: none;
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+
+.footer-bottom {
+  grid-column: 1 / -1;
+  border-top: 1px solid rgba(255,255,255,0.15);
+  padding-top: 1rem;
+  text-align: center;
+}
+
+.footer-bottom p {
+  font-size: 0.8rem;
+  color: var(--dorado);
+  font-weight: 600;
+}

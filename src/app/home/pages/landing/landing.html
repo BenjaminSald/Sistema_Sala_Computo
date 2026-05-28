@@ -1,0 +1,150 @@
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="navbar-logo">
+    <span class="logo-text">UNISTMO Salas</span>
+  </div>
+  <div class="navbar-links">
+    <a href="#">Inicio</a>
+    <a href="#">Acerca de</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <span class="campus-badge">Campus Tehuantepec</span>
+    <h1 class="hero-title">
+      Bienvenido al Sistema <br>de
+      <span class="hero-accent">Salas de Cómputo</span><br>
+      UNISTMO
+    </h1>
+    <p class="hero-subtitle">
+      Consulta disponibilidad en tiempo real, realiza tu solicitud y da
+      seguimiento a tu reservación sin trámites en papel.
+    </p>
+    <button class="btn-outline">Conocer más</button>
+  </div>
+
+  <div class="hero-right">
+    <div class="login-card">
+      <h2>Acceder al sistema</h2>
+      <p class="login-subtitle">Ingresa con tu cuenta institucional UNISTMO</p>
+
+      <div class="perfil-selector">
+        <button
+          [class.active]="perfilSeleccionado() === 'usuario'"
+          (click)="seleccionarPerfil('usuario')">
+          Docente / Alumno
+        </button>
+        <button
+          [class.active]="perfilSeleccionado() === 'admin'"
+          (click)="seleccionarPerfil('admin')">
+          Administrador
+        </button>
+      </div>
+
+      <div class="form-group">
+        <label>MATRÍCULA / USUARIO</label>
+        <input type="text" placeholder="20210xxx" />
+      </div>
+
+      <div class="form-group">
+        <label>CONTRASEÑA</label>
+        <input type="password" placeholder="••••••••" />
+      </div>
+
+      <button class="btn-primary" (click)="iniciarSesion()">Ingresar</button>
+      <p class="login-note">Sistema exclusivo para la comunidad UNISTMO</p>
+    </div>
+  </div>
+</section>
+
+<!-- SALAS -->
+<section class="salas-section">
+  <p class="section-label">INFRAESTRUCTURA</p>
+  <h2 class="section-title">Salas de cómputo disponibles</h2>
+  <p class="section-subtitle">
+    Consulta los espacios con los que cuenta el campus para realizar tus actividades académicas
+  </p>
+
+  <div class="salas-grid">
+    <div class="sala-card">
+      <div class="sala-header">
+        <div class="sala-icon">🖥️</div>
+        <div>
+          <h3>Sala 1 — Principal</h3>
+          <span>Edificio de Ingeniería</span>
+        </div>
+      </div>
+      <ul>
+        <li>30 equipos de escritorio</li>
+        <li>Capacidad: 35 alumnos</li>
+        <li>Proyector y pizarrón</li>
+      </ul>
+    </div>
+
+    <div class="sala-card">
+      <div class="sala-header">
+        <div class="sala-icon">💻</div>
+        <div>
+          <h3>Sala 2 — Secundaria</h3>
+          <span>Edificio de Ciencias</span>
+        </div>
+      </div>
+      <ul>
+        <li>25 equipos de escritorio</li>
+        <li>Capacidad: 28 alumnos</li>
+        <li>Proyector y pizarrón</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESO -->
+<section class="proceso-section">
+  <p class="section-label">PROCESO</p>
+  <h2 class="section-title">¿Cómo solicitar una sala?</h2>
+  <p class="section-subtitle">Cuatro pasos sencillos, sin papelería</p>
+
+  <div class="pasos-grid">
+    <div class="paso-card">
+      <div class="paso-numero">1</div>
+      <h4>Inicia sesión</h4>
+      <p>Accede con tu matrícula y contraseña institucional UNISTMO.</p>
+    </div>
+    <div class="paso-card">
+      <div class="paso-numero">2</div>
+      <h4>Consulta el calendario</h4>
+      <p>Revisa en tiempo real qué horarios están libres en cada sala.</p>
+    </div>
+    <div class="paso-card">
+      <div class="paso-numero">3</div>
+      <h4>Envía tu solicitud</h4>
+      <p>Selecciona el horario y completa los datos académicos.</p>
+    </div>
+    <div class="paso-card">
+      <div class="paso-numero">4</div>
+      <h4>Recibe respuesta</h4>
+      <p>El administrador aprueba y recibes notificación inmediata.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-left">
+    <h3>Universidad del Istmo</h3>
+    <p><em>Voluntas Totum Potest</em></p>
+    <p>Campus Tehuantepec</p>
+    <p>Tel: (971) 52 240 50</p>
+    <p>unistmo.edu.mx</p>
+  </div>
+  <div class="footer-right">
+    <p class="footer-label">SISTEMA</p>
+    <a href="#">Inicio</a>
+    <a href="#">Iniciar sesión</a>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Universidad del Istmo · Todos los derechos reservados</p>
+  </div>
+</footer>
