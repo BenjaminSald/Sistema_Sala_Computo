@@ -1,0 +1,44 @@
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #6b0f2b;
+  color: #fff;
+  height: 52px;
+  padding: 0 24px;
+  flex-shrink: 0;
+}
+
+.navbar-brand {
+  font-size: 14px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+  letter-spacing: 0.2px;
+}
+
+.pending-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #9b1c3d;
+  border: none;
+  color: #fff;
+  padding: 7px 16px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.pending-btn:hover {
+  background: #b52247;
+}
+
+.pending-dot {
+  width: 8px;
+  height: 8px;
+  background: #fbbf24;
+  border-radius: 50%;
+  display: inline-block;
+}

@@ -1,0 +1,19 @@
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <span class="logo-icon">🖥</span>
+  </div>
+
+  <nav class="sidebar-nav">
+    <a
+      *ngFor="let item of navItems"
+      [routerLink]="item.route"
+      routerLinkActive="active"
+      [title]="item.label"
+      class="nav-link"
+    >
+      <span [innerHTML]="item.icon"></span>
+    </a>
+  </nav>
+
+  <div class="sidebar-avatar" title="Administrador">AD</div>
+</aside>

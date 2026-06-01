@@ -1,0 +1,84 @@
+<div class="dashboard-container">
+
+  <!-- encabezado -->
+  <section class="header">
+    <div>
+      <span class="brand">UNISTMO · Gestión de Salas</span>
+
+      <h1>Buenos días, Administrador</h1>
+
+      <p>
+        {{ today | date:"EEEE d 'de' MMMM":'':'es-MX' }}
+      </p>
+    </div>
+
+    <div class="badge">
+      5 solicitudes pendientes
+    </div>
+  </section>
+
+  <!-- cards -->
+  <section class="stats">
+
+    <div
+      class="card"
+      *ngFor="let s of adminService.stats">
+
+      <div
+        class="circle"
+        [ngClass]="s.color">
+      </div>
+
+      <h2>{{ s.value }}</h2>
+
+      <p>{{ s.label }}</p>
+
+    </div>
+
+  </section>
+
+  <!-- actividad -->
+  <section class="activity">
+
+    <div class="activity-header">
+      <h2>Actividad general reciente</h2>
+    </div>
+
+    <div
+      class="activity-item"
+      *ngFor="let a of adminService.recentActivity">
+
+      <div
+        class="status-dot"
+        [ngClass]="a.type">
+      </div>
+
+      <div class="content">
+
+        <p>
+
+          <strong>{{ a.desc }}</strong>
+
+          — {{ a.sala }}
+
+          {{ a.horario }}
+
+          <span class="muted">
+
+            ----- {{ a.detalle }}
+
+          </span>
+
+        </p>
+
+        <small>
+          {{ a.tiempo }}
+        </small>
+
+      </div>
+
+    </div>
+
+  </section>
+
+</div>
