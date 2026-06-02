@@ -1,84 +1,45 @@
-<div class="dashboard-container">
+<!-- admin/pages/dashboard/dashboard.component.html -->
+<div class="page-header">
+  <div>
+    <h1>Buenos días, Administrador</h1>
+    <div class="sub">Viernes 25 de abril</div>
+  </div>
+</div>
 
-  <!-- encabezado -->
-  <section class="header">
-    <div>
-      <span class="brand">UNISTMO · Gestión de Salas</span>
-
-      <h1>Buenos días, Administrador</h1>
-
-      <p>
-        {{ today | date:"EEEE d 'de' MMMM":'':'es-MX' }}
-      </p>
+<div class="content">
+  <!-- ── Métricas ── -->
+  <div class="metric-grid">
+    <div class="metric-card">
+      <div class="metric-dot" style="background:#333"></div>
+      <div class="metric-num">{{ metricas.salas }}</div>
+      <div class="metric-label">Salas registradas</div>
     </div>
-
-    <div class="badge">
-      5 solicitudes pendientes
+    <div class="metric-card">
+      <div class="metric-dot" style="background:#22c55e"></div>
+      <div class="metric-num green">{{ metricas.disponibles }}</div>
+      <div class="metric-label">Disponibles ahora</div>
     </div>
-  </section>
+    <div class="metric-card">
+      <div class="metric-dot gold"></div>
+      <div class="metric-num gold">{{ metricas.solicitudesNuevas }}</div>
+      <div class="metric-label">Solicitudes nuevas</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-dot crimson"></div>
+      <div class="metric-num crimson">{{ metricas.equipos }}</div>
+      <div class="metric-label">Equipos totales</div>
+    </div>
+  </div>
 
-  <!-- cards -->
-  <section class="stats">
-
-    <div
-      class="card"
-      *ngFor="let s of adminService.stats">
-
-      <div
-        class="circle"
-        [ngClass]="s.color">
+  <!-- ── Actividad reciente ── -->
+  <div class="activity-card">
+    <h3>Actividad general reciente</h3>
+    <div class="activity-item" *ngFor="let item of actividad">
+      <div class="activity-dot" [style.background]="item.color"></div>
+      <div class="activity-text">
+        <strong>{{ item.titulo }}</strong> — {{ item.detalle }}
       </div>
-
-      <h2>{{ s.value }}</h2>
-
-      <p>{{ s.label }}</p>
-
+      <div class="activity-time">{{ item.tiempo }}</div>
     </div>
-
-  </section>
-
-  <!-- actividad -->
-  <section class="activity">
-
-    <div class="activity-header">
-      <h2>Actividad general reciente</h2>
-    </div>
-
-    <div
-      class="activity-item"
-      *ngFor="let a of adminService.recentActivity">
-
-      <div
-        class="status-dot"
-        [ngClass]="a.type">
-      </div>
-
-      <div class="content">
-
-        <p>
-
-          <strong>{{ a.desc }}</strong>
-
-          — {{ a.sala }}
-
-          {{ a.horario }}
-
-          <span class="muted">
-
-            ----- {{ a.detalle }}
-
-          </span>
-
-        </p>
-
-        <small>
-          {{ a.tiempo }}
-        </small>
-
-      </div>
-
-    </div>
-
-  </section>
-
+  </div>
 </div>

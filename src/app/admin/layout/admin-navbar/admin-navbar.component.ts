@@ -1,14 +1,15 @@
-import { Component } from '@angular/core';
-import { RouterLink } from '@angular/router';
-import { AdminService } from '../../services/admin.service';
+// admin/layout/admin-navbar/admin-navbar.component.ts
+import { Component, Input, Output, EventEmitter } from '@angular/core';
 
 @Component({
   selector: 'app-admin-navbar',
   standalone: true,
-  imports: [RouterLink],
+  imports: [],
   templateUrl: './admin-navbar.component.html',
-  styleUrl: './admin-navbar.component.css',
+  styleUrls: ['./admin-navbar.component.css']
 })
 export class AdminNavbarComponent {
-  constructor(public adminService: AdminService) {}
+  @Input()  titulo = 'UNISTMO · Gestión de Salas — Administrador';
+  @Input()  solicitudesPendientes = 0;
+  @Output() irSolicitudes = new EventEmitter<void>();
 }
