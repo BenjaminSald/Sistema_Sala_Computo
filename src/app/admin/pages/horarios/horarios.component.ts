@@ -7,7 +7,7 @@ import { FormatHoraPipe } from './format-hora.pipe'; // 👈 agregar
 export interface BloqueHorario {
   id: string; salaId: string; dia: number; hora: string; horaFin: string;
   materia: string; docente: string; grupo: string;
-  estado: 'Activo' | 'Pendiente'; tipo: 'sala-completa' | 'individual'; maquina?: string;
+  tipo: 'sala-completa' | 'individual'; maquina?: string;
 }
 
 @Component({
@@ -23,15 +23,15 @@ export class HorariosComponent implements OnInit {
   horasGrid  = ['07:00','08:00','09:00','10:00','11:00','12:00','13:00','14:00','15:00','16:00','17:00','18:00'];
 
   horariosSala1: BloqueHorario[] = [
-    { id:'h1', salaId:'sala1', dia:0, hora:'08:00', horaFin:'10:00', materia:'Bases de Datos',           docente:'Dr. Pacheco Jiménez', grupo:'404', estado:'Activo',   tipo:'sala-completa' },
-    { id:'h2', salaId:'sala1', dia:1, hora:'10:00', horaFin:'12:00', materia:'Prog. Web',                docente:'Ing. Arellanes',      grupo:'404', estado:'Pendiente', tipo:'sala-completa' },
-    { id:'h3', salaId:'sala1', dia:3, hora:'10:00', horaFin:'12:00', materia:'Sist. Op.',                docente:'Dr. Omar',            grupo:'504', estado:'Pendiente', tipo:'sala-completa' },
-    { id:'h4', salaId:'sala1', dia:2, hora:'14:00', horaFin:'16:00', materia:'IA',                       docente:'Dr. Reyes',           grupo:'604', estado:'Pendiente', tipo:'individual' },
-    { id:'h5', salaId:'sala1', dia:1, hora:'16:00', horaFin:'18:00', materia:'Compiladores / Prog. Web', docente:'Varios',              grupo:'',    estado:'Pendiente', tipo:'individual' },
+    { id:'h1', salaId:'sala1', dia:0, hora:'08:00', horaFin:'10:00', materia:'Bases de Datos',           docente:'Dr. Pacheco Jiménez', grupo:'404',   tipo:'sala-completa' },
+    { id:'h2', salaId:'sala1', dia:1, hora:'10:00', horaFin:'12:00', materia:'Prog. Web',                docente:'Ing. Arellanes',      grupo:'404', tipo:'sala-completa' },
+    { id:'h3', salaId:'sala1', dia:3, hora:'10:00', horaFin:'12:00', materia:'Sist. Op.',                docente:'Dr. Omar',            grupo:'504', tipo:'sala-completa' },
+    { id:'h4', salaId:'sala1', dia:2, hora:'14:00', horaFin:'16:00', materia:'IA',                       docente:'Dr. Reyes',           grupo:'604', tipo:'individual' },
+    { id:'h5', salaId:'sala1', dia:1, hora:'16:00', horaFin:'18:00', materia:'Compiladores / Prog. Web', docente:'Varios',              grupo:'',   tipo:'individual' },
   ];
   horariosSala2: BloqueHorario[] = [
-    { id:'h6', salaId:'sala2', dia:2, hora:'08:00', horaFin:'10:00', materia:'Redes',       docente:'Dr. López',    grupo:'504', estado:'Activo',   tipo:'sala-completa' },
-    { id:'h7', salaId:'sala2', dia:4, hora:'12:00', horaFin:'14:00', materia:'BD Avanzada', docente:'Mtra. García', grupo:'404', estado:'Pendiente', tipo:'individual' },
+    { id:'h6', salaId:'sala2', dia:2, hora:'08:00', horaFin:'10:00', materia:'Redes',       docente:'Dr. López',    grupo:'504',   tipo:'sala-completa' },
+    { id:'h7', salaId:'sala2', dia:4, hora:'12:00', horaFin:'14:00', materia:'BD Avanzada', docente:'Mtra. García', grupo:'404',  tipo:'individual' },
   ];
 
   get horariosActivos(): BloqueHorario[] {
@@ -41,7 +41,7 @@ export class HorariosComponent implements OnInit {
   modalAbierto = false;
   tipoRegistro: 'sala' | 'individual' = 'sala';
   slotDia = 0; slotHora = '12:00'; slotHoraFin = '14:00'; modalSub = '';
-  form = { materia: '', docente: '', grupo: '', estado: 'Pendiente', maquina: '' };
+  form = { materia: '', docente: '', grupo: '', maquina: '' };
   diasNombre = ['Lunes','Martes','Miércoles','Jueves','Viernes'];
 
   ngOnInit(): void {}
@@ -57,10 +57,10 @@ export class HorariosComponent implements OnInit {
   abrirModalConSlot(dia: number, hora: string): void {
     this.slotDia  = dia;
     this.slotHora = hora;
-    this.slotHoraFin = this.addHoras(hora, 2);
+    this.slotHoraFin = this.addHoras(hora, 1);
     this.modalSub = `${this.salaActual === 'sala1' ? 'Sala 1' : 'Sala 2'} · ${this.diasNombre[dia]} ${hora} — celda libre seleccionada`;
     this.tipoRegistro = 'sala';
-    this.form = { materia:'', docente:'', grupo:'', estado:'Pendiente', maquina:'' };
+    this.form = { materia:'', docente:'', grupo:'', maquina:'' };
     this.modalAbierto = true;
   }
 
@@ -73,7 +73,7 @@ export class HorariosComponent implements OnInit {
       id: 'h' + Date.now(), salaId: this.salaActual,
       dia: this.slotDia, hora: this.slotHora, horaFin: this.slotHoraFin,
       materia: this.form.materia, docente: this.form.docente, grupo: this.form.grupo,
-      estado: 'Pendiente', tipo: this.tipoRegistro === 'sala' ? 'sala-completa' : 'individual',
+      tipo: this.tipoRegistro === 'sala' ? 'sala-completa' : 'individual',
       maquina: this.form.maquina
     };
     (this.salaActual === 'sala1' ? this.horariosSala1 : this.horariosSala2).push(nuevo);

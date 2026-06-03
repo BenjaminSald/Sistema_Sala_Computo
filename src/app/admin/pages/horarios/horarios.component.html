@@ -45,7 +45,6 @@
                  [class.individual]="b.tipo === 'individual'">
               <div class="cb-mat">{{ b.materia }}</div>
               <div class="cb-doc">{{ b.docente }}</div>
-              <span class="cb-est" [class]="b.estado">{{ b.estado }}</span>
             </div>
           </td>
         </tr>
@@ -106,14 +105,7 @@
     <div class="row2">
       <div class="fg">
         <label>Grupo</label>
-        <input type="text" [(ngModel)]="form.grupo" placeholder="Ej: 3B">
-      </div>
-      <div class="fg" *ngIf="tipoRegistro === 'sala'">
-        <label>Estado Inicial</label>
-        <select [(ngModel)]="form.estado">
-          <option>Pendiente</option>
-          <option>Activo</option>
-        </select>
+        <input type="text" [(ngModel)]="form.grupo" placeholder="Ej: 404">
       </div>
     </div>
 

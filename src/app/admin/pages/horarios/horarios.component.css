@@ -130,16 +130,6 @@
 
 .cb-mat { font-weight: 700; font-size: 12px; }
 .cb-doc { font-size: 11px; opacity: .8; margin-top: 2px; }
-.cb-est {
-  display: inline-block;
-  margin-top: 4px;
-  font-size: 10px;
-  font-weight: 700;
-  padding: 1px 7px;
-  border-radius: 10px;
-}
-.cb-est.Activo   { background: #dcfce7; color: #166534; }
-.cb-est.Pendiente{ background: #fef9c3; color: #854d0e; }
 
 /* ── Leyenda ── */
 .cal-legend {
