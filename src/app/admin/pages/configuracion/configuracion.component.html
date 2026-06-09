@@ -3,6 +3,14 @@
   <h1>Configuración del sistema</h1>
 </div>
 
+<!-- Error de conexión -->
+<div *ngIf="errorMsg" style="background:#fee2e2;color:#dc2626;padding:12px 16px;border-radius:8px;margin-bottom:16px;">
+  ⚠️ {{ errorMsg }}
+</div>
+
+<!-- Cargando -->
+<div *ngIf="cargando" style="color:#6b7280;padding:16px;">Cargando datos...</div>
+
 <div class="config-layout">
 
   <!-- ── Config Sidebar ── -->
@@ -48,7 +56,7 @@
       <div class="list-card">
         <div class="list-header">
           Salas registradas
-          <button class="btn-primary" style="font-size:12px;padding:7px 16px" (click)="nuevaSala()">
+          <button class="btn-primary" style="font-size:12px;padding:7px 16px" (click)="abrirModalSala()">
             + Nueva sala
           </button>
         </div>
@@ -56,10 +64,10 @@
         <div class="list-row" *ngFor="let sala of salas">
           <div class="list-row-info">
             <h4>{{ sala.nombre }}</h4>
-            <p>{{ sala.equipos }} equipos · Cap. {{ sala.capacidad }} alumnos</p>
+            <p>{{ sala.equipos }} equipos · Cap. {{ sala.capacidad }} alumnos · {{ sala.edificio }}</p>
           </div>
           <div class="list-row-actions">
-            <span class="badge-active" *ngIf="sala.activa">Activa</span>
+            <span class="badge-active"   *ngIf="sala.activa">Activa</span>
             <span class="badge-inactive" *ngIf="!sala.activa">Inactiva</span>
             <button class="btn-minus" (click)="toggleSala(sala)">−</button>
           </div>
@@ -75,7 +83,7 @@
       <div class="list-card">
         <div class="list-header">
           Equipos registrados
-          <button class="btn-primary" style="font-size:12px;padding:7px 16px" (click)="nuevoEquipo()">
+          <button class="btn-primary" style="font-size:12px;padding:7px 16px" (click)="abrirModalEquipo()">
             + Nuevo equipo
           </button>
         </div>
@@ -83,16 +91,16 @@
         <div class="list-row" *ngFor="let eq of equiposMostrados">
           <div class="list-row-info">
             <h4>{{ eq.nombre }} — {{ eq.so }}</h4>
-            <p>{{ eq.tipo }}</p>
+            <p>{{ eq.tipo }} · Sala: {{ eq.salaId }}</p>
           </div>
           <div class="list-row-actions">
-            <span class="badge-active"   *ngIf="eq.estado === 'activo'">Activa</span>
-            <span class="badge-inactive" *ngIf="eq.estado === 'dañado'">Dañada</span>
+            <span class="badge-active"   *ngIf="eq.estado === 'activo'">Activo</span>
+            <span class="badge-inactive" *ngIf="eq.estado === 'dañado'">Dañado</span>
             <button class="btn-minus" (click)="toggleEquipo(eq)">−</button>
           </div>
         </div>
 
-        <div class="list-row" *ngIf="!mostrandoTodos" style="justify-content:center;padding:12px">
+        <div class="list-row" *ngIf="!mostrandoTodos && equipos.length > 5" style="justify-content:center;padding:12px">
           <button class="link-btn" (click)="mostrandoTodos = true">VER MÁS</button>
         </div>
       </div>
@@ -110,5 +118,88 @@
       </div>
     </div>
 
+  </div>
+</div>
+
+<!-- ══ MODAL: NUEVA SALA ══ -->
+<div class="overlay" *ngIf="modalSalaAbierto" (click)="cerrarModalSala()">
+  <div class="modal" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <div>
+        <h2>Nueva sala</h2>
+        <div class="modal-sub">Completa los datos de la nueva sala de cómputo</div>
+      </div>
+    </div>
+
+    <div class="fg">
+      <label>Nombre de la sala *</label>
+      <input type="text" [(ngModel)]="formSala.nombre" placeholder="Ej: Sala 3 — Edificio Norte">
+      <div class="field-error" *ngIf="erroresSala.nombre">{{ erroresSala.nombre }}</div>
+    </div>
+
+    <div class="fg">
+      <label>Edificio *</label>
+      <input type="text" [(ngModel)]="formSala.edificio" placeholder="Ej: Edificio de Ingeniería">
+      <div class="field-error" *ngIf="erroresSala.edificio">{{ erroresSala.edificio }}</div>
+    </div>
+
+    <div class="fg">
+      <label>Capacidad (alumnos) *</label>
+      <input type="number" [(ngModel)]="formSala.capacidad" min="1" placeholder="Ej: 30">
+      <div class="field-error" *ngIf="erroresSala.capacidad">{{ erroresSala.capacidad }}</div>
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn-secondary" (click)="cerrarModalSala()">Cancelar</button>
+      <button class="btn-primary" (click)="guardarSala()">Guardar sala</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MODAL: NUEVO EQUIPO ══ -->
+<div class="overlay" *ngIf="modalEquipoAbierto" (click)="cerrarModalEquipo()">
+  <div class="modal" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <div>
+        <h2>Nuevo equipo</h2>
+        <div class="modal-sub">Registra un nuevo equipo en el inventario</div>
+      </div>
+    </div>
+
+    <div class="fg">
+      <label>Nombre del equipo *</label>
+      <input type="text" [(ngModel)]="formEquipo.nombre" placeholder="Ej: Máquina 06">
+      <div class="field-error" *ngIf="erroresEquipo.nombre">{{ erroresEquipo.nombre }}</div>
+    </div>
+
+    <div class="row2">
+      <div class="fg">
+        <label>Sistema operativo</label>
+        <select [(ngModel)]="formEquipo.so">
+          <option value="Windows">Windows</option>
+          <option value="Linux">Linux</option>
+          <option value="macOS">macOS</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label>Tipo</label>
+        <select [(ngModel)]="formEquipo.tipo">
+          <option value="Escritorio">Escritorio</option>
+          <option value="Laptop">Laptop</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="fg">
+      <label>Sala asignada</label>
+      <select [(ngModel)]="formEquipo.salaId">
+        <option *ngFor="let sala of salas" [value]="sala.id">{{ sala.nombre }}</option>
+      </select>
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn-secondary" (click)="cerrarModalEquipo()">Cancelar</button>
+      <button class="btn-primary" (click)="guardarEquipo()">Guardar equipo</button>
+    </div>
   </div>
 </div>

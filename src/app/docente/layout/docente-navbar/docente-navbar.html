@@ -1,0 +1,17 @@
+<header class="navbar">
+  <div class="navbar-left">
+    <span class="navbar-titulo">UNISTMO · Gestión de Salas — Docente</span>
+  </div>
+
+  <div class="navbar-right">
+    <div class="notif-badge">
+      <span class="notif-icon">🔔</span>
+      @if (usuario.notificaciones > 0) {
+        <span class="badge">{{ usuario.notificaciones }}</span>
+      }
+    </div>
+    <div class="avatar" [title]="usuario.nombre">
+      {{ usuario.iniciales }}
+    </div>
+  </div>
+</header>

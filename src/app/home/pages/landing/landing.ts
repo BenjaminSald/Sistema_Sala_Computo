@@ -9,8 +9,8 @@ import { Router } from '@angular/router';
   styleUrl: './landing.css'
 })
 export class Landing {
-
   perfilSeleccionado = signal<'usuario' | 'admin'>('usuario');
+  rolUsuario = signal<'docente' | 'alumno'>('docente');
 
   constructor(private router: Router) {}
 
@@ -21,6 +21,8 @@ export class Landing {
   iniciarSesion() {
     if (this.perfilSeleccionado() === 'admin') {
       this.router.navigate(['/admin/dashboard']);
+    } else if (this.rolUsuario() === 'alumno') {
+      this.router.navigate(['/alumno/dashboard']);
     } else {
       this.router.navigate(['/docente/dashboard']);
     }

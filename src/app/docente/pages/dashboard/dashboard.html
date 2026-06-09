@@ -1,0 +1,58 @@
+<div class="dashboard">
+
+  <!-- HEADER -->
+  <div class="dashboard-header">
+    <div>
+      <h1 class="bienvenida">Bienvenido, Docente {{ usuario.nombre }}</h1>
+      <p class="rol">{{ usuario.rol }}</p>
+    </div>
+    <button class="btn-solicitar" (click)="irAHorarios()">
+      + Solicitar horario
+    </button>
+  </div>
+
+  <!-- MÉTRICAS -->
+  <div class="metricas-grid">
+    @for (metrica of metricas; track metrica.label) {
+      <div class="metrica-card">
+        <div class="metrica-indicador" [ngClass]="metrica.color"></div>
+        <span class="metrica-valor" [ngClass]="metrica.color">
+          {{ metrica.valor }}
+        </span>
+        <span class="metrica-label">{{ metrica.label }}</span>
+      </div>
+    }
+  </div>
+
+  <!-- SOLICITUDES -->
+  <div class="solicitudes-card">
+    <h2 class="solicitudes-titulo">Estado de mis solicitudes</h2>
+
+    @for (solicitud of solicitudes; track solicitud.horario; let i = $index) {
+      <div class="solicitud-item">
+        <div class="solicitud-icono">≡</div>
+        <div class="solicitud-info">
+          <span class="solicitud-sala">
+            {{ solicitud.sala }} · {{ solicitud.horario }}
+          </span>
+          <span class="solicitud-detalle">
+            {{ solicitud.materia }} · {{ solicitud.tiempo }}
+          </span>
+        </div>
+        <div class="solicitud-acciones">
+          <button class="btn-cancelar" (click)="cancelarSolicitud(i)">
+            Cancelar
+          </button>
+          <span class="estado-badge" [ngClass]="solicitud.estado">
+            {{ solicitud.estado | titlecase }}
+          </span>
+        </div>
+      </div>
+    }
+
+    @if (solicitudes.length === 0) {
+      <p class="sin-solicitudes">No tienes solicitudes activas.</p>
+    }
+  </div>
+
+</div>

@@ -1,0 +1,78 @@
+{
+  "salas": [
+    {
+      "id": "sala1",
+      "nombre": "Sala 1 — Edificio de Ingeniería",
+      "edificio": "Ingeniería",
+      "equipos": 30,
+      "capacidad": 35,
+      "activa": true
+    },
+    {
+      "id": "sala2",
+      "nombre": "Sala B — Edificio de Ciencias",
+      "edificio": "Ciencias",
+      "equipos": 25,
+      "capacidad": 28,
+      "activa": true
+    }
+  ],
+  "equipos": [
+    {
+      "id": "eq01",
+      "nombre": "Máquina 01",
+      "so": "Windows",
+      "tipo": "Escritorio",
+      "salaId": "sala1",
+      "estado": "activo"
+    },
+    {
+      "id": "eq02",
+      "nombre": "Máquina 02",
+      "so": "Windows",
+      "tipo": "Escritorio",
+      "salaId": "sala1",
+      "estado": "activo"
+    },
+    {
+      "id": "eq03",
+      "nombre": "Máquina 03",
+      "so": "Windows",
+      "tipo": "Escritorio",
+      "salaId": "sala1",
+      "estado": "dañado"
+    },
+    {
+      "id": "eq04",
+      "nombre": "Máquina 04",
+      "so": "Windows",
+      "tipo": "Escritorio",
+      "salaId": "sala1",
+      "estado": "activo"
+    },
+    {
+      "id": "eq05",
+      "nombre": "Máquina 05",
+      "so": "Linux",
+      "tipo": "Escritorio",
+      "salaId": "sala2",
+      "estado": "activo"
+    }
+  ],
+  "horarios": [
+    {
+      "salaId": "sala1",
+      "dia": 2,
+      "hora": "12:00",
+      "horaFin": "13:00",
+      "materia": "bd",
+      "docente": "",
+      "grupo": "404",
+      "tipo": "individual",
+      "maquina": "09",
+      "id": "A2Bw1gNf1fI"
+    }
+  ],
+  "solicitudes": [],
+  "$schema": "./node_modules/json-server/schema.json"
+}

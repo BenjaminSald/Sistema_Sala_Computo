@@ -134,3 +134,17 @@ body {
 .form-group textarea { resize:vertical; min-height:80px; }
 
 .form-row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+/* Agrega esto al final de admin-styles.css o en el CSS del componente correspondiente */
+  
+  /* Mensajes de error en formularios */
+  .field-error {
+    color: #dc2626;
+    font-size: 12px;
+    margin-top: 4px;
+  }
+  
+  /* Asegura que los inputs con error tengan borde rojo */
+  input.ng-invalid.ng-touched,
+  select.ng-invalid.ng-touched {
+    border-color: #dc2626;
+  }
