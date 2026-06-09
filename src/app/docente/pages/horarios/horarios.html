@@ -1,0 +1,156 @@
+<div class="horarios">
+
+  <!-- HEADER -->
+  <div class="horarios-header">
+    <h1 class="titulo">Disponibilidad y registro de horarios</h1>
+    <span class="semana">{{ semana }}</span>
+  </div>
+
+<!-- SELECTOR DE SALA -->
+<div class="sala-selector">
+  <div class="sala-btns">
+    <button
+      class="sala-btn"
+      [class.active]="salaActiva() === 'sala1'"
+      (click)="salaActiva.set('sala1')">
+      Sala 1
+    </button>
+    <button
+      class="sala-btn"
+      [class.active]="salaActiva() === 'sala2'"
+      (click)="salaActiva.set('sala2')">
+      Sala 2
+    </button>
+  </div>
+  <button class="btn-registrar" (click)="seleccionarCelda('', '')">
+    + Registrar horario
+  </button>
+</div>
+
+  <!-- INFO SALA -->
+  <p class="sala-info">
+    @if (salaActiva() === 'sala1') {
+      Sala 1 — Salón · 30 equipos · Haz clic en una celda libre para solicitar
+    } @else {
+      Sala 2 — Salón · 25 equipos · Haz clic en una celda libre para solicitar
+    }
+  </p>
+
+  <!-- CALENDARIO -->
+  <div class="calendario-wrapper">
+    <table class="calendario">
+      <thead>
+        <tr>
+          <th class="hora-col"></th>
+          @for (dia of dias; track dia) {
+            <th class="dia-col">{{ dia }}</th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @for (hora of horas; track hora) {
+          <tr>
+            <td class="hora-label">{{ hora }}</td>
+            @for (dia of dias; track dia) {
+              <td
+                class="celda"
+                [class.ocupada]="getBloque(dia, hora)"
+                (click)="seleccionarCelda(dia, hora)">
+                @if (getBloque(dia, hora); as bloque) {
+                  <div class="bloque" [ngClass]="bloque.tipo">
+                    <span class="bloque-materia">{{ bloque.materia }}</span>
+                    @if (bloque.docente) {
+                      <span class="bloque-docente">{{ bloque.docente }}</span>
+                    }
+                    <span class="bloque-estado">{{ bloque.estado | titlecase }}</span>
+                  </div>
+                }
+              </td>
+            }
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <!-- LEYENDA -->
+  <div class="leyenda">
+    <span class="leyenda-item">
+      <span class="dot completo"></span> Apartado en totalidad
+    </span>
+    <span class="leyenda-item">
+      <span class="dot individual"></span> Presencia estudiantil individual
+    </span>
+    <span class="leyenda-item">
+      <span class="dot libre"></span> Libre
+    </span>
+  </div>
+
+</div>
+
+<!-- MODAL -->
+@if (modalVisible()) {
+  <div class="modal-overlay" (click)="cerrarModal()">
+    <div class="modal" (click)="$event.stopPropagation()">
+
+      <div class="modal-header">
+        <div>
+          <h2>Registrar horario</h2>
+          @if (celdaSeleccionada()?.dia) {
+            <p class="modal-subtitulo">
+              Sala 1 · {{ celdaSeleccionada()?.dia }} {{ celdaSeleccionada()?.hora }} — celda libre seleccionada
+            </p>
+          }
+        </div>
+        <div class="tipo-toggle">
+          <span class="tipo-label">Clase | Individual</span>
+          <div class="toggle-btns">
+            <button
+              [class.on]="solicitud.tipoSala === 'completo'"
+              (click)="solicitud.tipoSala = 'completo'">
+            </button>
+            <button
+              [class.on]="solicitud.tipoSala === 'individual'"
+              (click)="solicitud.tipoSala = 'individual'">
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-horas">
+        <div class="hora-box">
+          <label>HORA INICIO</label>
+          <div class="hora-valor">{{ celdaSeleccionada()?.hora || '12:00' }} a.m.</div>
+        </div>
+        <div class="hora-box">
+          <label>HORA FIN</label>
+          <div class="hora-valor">{{ celdaSeleccionada()?.hora || '14:00' }} p.m.</div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>MATERIA</label>
+        <input [(ngModel)]="solicitud.materia" placeholder="Ej: Bases de Datos" />
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>GRUPO</label>
+          <input [(ngModel)]="solicitud.grupo" placeholder="Ej: 3B" />
+        </div>
+        @if (solicitud.tipoSala === 'individual') {
+          <div class="form-group">
+            <label>MÁQUINA</label>
+            <input [(ngModel)]="solicitud.maquina" placeholder="Ej: 09" />
+          </div>
+        }
+      </div>
+
+      <div class="modal-acciones">
+        <button class="btn-cancelar" (click)="cerrarModal()">Cancelar</button>
+        <button class="btn-guardar" (click)="guardarSolicitud()">Guardar horario</button>
+      </div>
+
+    </div>
+  </div>
+}

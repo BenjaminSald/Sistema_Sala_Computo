@@ -1,0 +1,104 @@
+<div class="configuracion">
+
+  <!-- HEADER -->
+  <div class="config-header">
+    <h1 class="titulo">Configuración de cuenta</h1>
+  </div>
+
+  <div class="config-layout">
+
+    <!-- SIDEBAR INTERNO -->
+    <aside class="config-sidebar">
+      <p class="config-sidebar-label">MI CUENTA</p>
+      <button class="config-sidebar-item active">
+        <span>👤</span> Perfil
+      </button>
+      <div class="config-sidebar-divider"></div>
+      <button class="config-sidebar-item cerrar">
+        <span>↩</span> Cerrar sesión
+      </button>
+    </aside>
+
+    <!-- CONTENIDO -->
+    <div class="config-contenido">
+
+      <!-- PERFIL -->
+      <section class="config-seccion">
+        <h2 class="seccion-titulo">Mi perfil</h2>
+        <p class="seccion-sub">Información de tu cuenta institucional</p>
+
+        <div class="datos-card">
+          <h3 class="datos-titulo">Datos personales</h3>
+
+          <div class="datos-usuario">
+            <div class="avatar">{{ usuario.iniciales }}</div>
+            <div>
+              <p class="usuario-nombre">{{ usuario.nombre }}</p>
+              <p class="usuario-rol">{{ usuario.rol }}</p>
+            </div>
+          </div>
+
+          <div class="datos-grid">
+            <div class="dato-fila">
+              <span class="dato-label">Matrícula</span>
+              <span class="dato-valor">{{ usuario.matricula }}</span>
+            </div>
+            <div class="dato-fila">
+              <span class="dato-label">Correo institucional</span>
+              <span class="dato-valor">{{ usuario.correo }}</span>
+            </div>
+            <div class="dato-fila">
+              <span class="dato-label">Campus</span>
+              <span class="dato-valor">{{ usuario.campus }}</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- NOTIFICACIONES -->
+      <section class="config-seccion">
+        <div class="notif-card">
+          <h3 class="datos-titulo">Notificaciones</h3>
+
+          <div class="toggle-fila">
+            <div class="toggle-info">
+              <p class="toggle-titulo">Notificaciones por correo</p>
+              <p class="toggle-sub">Al aprobar o rechazar solicitudes</p>
+            </div>
+            <button
+              class="toggle-btn"
+              [class.on]="notificaciones.porCorreo()"
+              (click)="notificaciones.porCorreo.set(!notificaciones.porCorreo())">
+              <span class="toggle-circulo"></span>
+            </button>
+          </div>
+
+          <div class="toggle-fila">
+            <div class="toggle-info">
+              <p class="toggle-titulo">Recordatorios de reservación</p>
+              <p class="toggle-sub">1 hora antes del inicio</p>
+            </div>
+            <button
+              class="toggle-btn"
+              [class.on]="notificaciones.recordatorios()"
+              (click)="notificaciones.recordatorios.set(!notificaciones.recordatorios())">
+              <span class="toggle-circulo"></span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- BOTÓN GUARDAR -->
+      <div class="guardar-wrapper">
+        @if (guardado()) {
+          <div class="guardado-ok">✓ Cambios guardados correctamente</div>
+        } @else {
+          <button class="btn-guardar" (click)="guardarCambios()">
+            Guardar cambios
+          </button>
+        }
+      </div>
+
+    </div>
+  </div>
+</div>

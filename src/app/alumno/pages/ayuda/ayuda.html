@@ -1,0 +1,77 @@
+<div class="ayuda">
+  <div class="ayuda-header">
+    <h1 class="titulo">Ayuda y soporte</h1>
+  </div>
+
+  <div class="acciones-grid">
+    <div class="accion-card" (click)="modalReporte.set(true)">
+      <span class="accion-icon">🐛</span>
+      <div>
+        <h3>Reportar un problema</h3>
+        <p>Reporta errores en la plataforma o problemas con equipos</p>
+      </div>
+    </div>
+    <div class="accion-card" (click)="modalContacto.set(true)">
+      <span class="accion-icon">📞</span>
+      <div>
+        <h3>Contactar administrador</h3>
+        <p>Envía mensaje directo al encargado de las salas de cómputo</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="faq-section">
+    <h2 class="faq-titulo">Preguntas frecuentes</h2>
+    <div class="faq-lista">
+      @for (item of preguntas; track item.pregunta; let i = $index) {
+        <div class="faq-item" [class.abierta]="item.abierta">
+          <button class="faq-pregunta" (click)="togglePregunta(i)">
+            <span>{{ item.pregunta }}</span>
+            <span class="faq-chevron">{{ item.abierta ? '▾' : '▸' }}</span>
+          </button>
+          @if (item.abierta) {
+            <div class="faq-respuesta">{{ item.respuesta }}</div>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</div>
+
+@if (modalContacto()) {
+  <div class="modal-overlay" (click)="modalContacto.set(false)">
+    <div class="modal" (click)="$event.stopPropagation()">
+      <h2>Contactar administrador</h2>
+      <p class="modal-sub">Tu mensaje será enviado directamente al encargado</p>
+      @if (mensajeEnviado()) {
+        <div class="mensaje-enviado">✓ Mensaje enviado correctamente</div>
+      } @else {
+        <div class="form-group">
+          <label>MENSAJE</label>
+          <textarea [(ngModel)]="mensajeAdmin" placeholder="Escribe tu mensaje aquí..." rows="5"></textarea>
+        </div>
+        <div class="modal-acciones">
+          <button class="btn-cancelar" (click)="modalContacto.set(false)">Cancelar</button>
+          <button class="btn-enviar" (click)="enviarMensaje()">Enviar mensaje</button>
+        </div>
+      }
+    </div>
+  </div>
+}
+
+@if (modalReporte()) {
+  <div class="modal-overlay" (click)="modalReporte.set(false)">
+    <div class="modal" (click)="$event.stopPropagation()">
+      <h2>Reportar un problema</h2>
+      <p class="modal-sub">Describe el error o problema con el equipo</p>
+      <div class="form-group">
+        <label>DESCRIPCIÓN</label>
+        <textarea [(ngModel)]="reporteProblema" placeholder="Ej: La máquina 05 de la Sala 1 no enciende..." rows="5"></textarea>
+      </div>
+      <div class="modal-acciones">
+        <button class="btn-cancelar" (click)="modalReporte.set(false)">Cancelar</button>
+        <button class="btn-enviar" (click)="enviarReporte()">Enviar reporte</button>
+      </div>
+    </div>
+  </div>
+}

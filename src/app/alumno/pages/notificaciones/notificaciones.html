@@ -1,0 +1,28 @@
+<div class="notificaciones">
+  <div class="notif-header">
+    <h1 class="titulo">Mis notificaciones</h1>
+  </div>
+
+  <div class="notif-lista">
+    @if (notificaciones.length === 0) {
+      <div class="sin-notif">
+        <span class="sin-notif-icon">🔔</span>
+        <p>No tienes notificaciones por el momento.</p>
+      </div>
+    }
+
+    @for (notif of notificaciones; track notif.titulo; let i = $index) {
+      <div class="notif-item" [ngClass]="notif.tipo">
+        <div class="notif-icono" [ngClass]="notif.tipo">{{ getIcono(notif.tipo) }}</div>
+        <div class="notif-contenido">
+          <span class="notif-titulo">{{ notif.titulo }}</span>
+          <span class="notif-descripcion">{{ notif.descripcion }}</span>
+        </div>
+        <div class="notif-meta">
+          <span class="notif-tiempo">{{ notif.tiempo }}</span>
+          <button class="btn-descartar" (click)="eliminarNotificacion(i)">✕</button>
+        </div>
+      </div>
+    }
+  </div>
+</div>

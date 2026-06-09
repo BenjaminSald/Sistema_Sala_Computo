@@ -57,7 +57,7 @@
 .hero-left {
   flex: 1;
   color: var(--blanco);
-  max-width: 560px;
+  max-width: 800px;
 }
 
 .campus-badge {
@@ -66,13 +66,13 @@
   color: var(--texto-oscuro);
   padding: 0.35rem 1rem;
   border-radius: 20px;
-  font-size: 0.85rem;
-  font-weight: 600;
+  font-size: 1rem;
+  font-weight: 550;
   margin-bottom: 1.5rem;
 }
 
 .hero-title {
-  font-size: 2.6rem;
+  font-size: 3.5rem;
   font-weight: 800;
   line-height: 1.2;
   margin-bottom: 1.2rem;
@@ -109,7 +109,7 @@
 
 /* LOGIN CARD */
 .hero-right {
-  flex: 0 0 420px;
+  flex: 0 0 600px;
 }
 
 .login-card {
@@ -262,12 +262,12 @@
 }
 
 .sala-header h3 {
-  font-size: 1rem;
+  font-size: 1.2rem;
   font-weight: 700;
 }
 
 .sala-header span {
-  font-size: 0.8rem;
+  font-size: 1.2rem;
   opacity: 0.85;
 }
 
@@ -278,7 +278,7 @@
 
 .sala-card ul li {
   padding: 0.4rem 0;
-  font-size: 0.9rem;
+  font-size: 1rem;
   color: var(--texto-oscuro);
   display: flex;
   align-items: center;
@@ -394,4 +394,72 @@
   font-size: 0.8rem;
   color: var(--dorado);
   font-weight: 600;
+}
+
+.rol-selector {
+  display: flex;
+  border: 1.5px solid #ddd;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 1rem;
+}
+
+.rol-selector button {
+  flex: 1;
+  padding: 0.5rem;
+  border: none;
+  background: transparent;
+  color: #666;
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.rol-selector button.active {
+  background: #7b1028;
+  color: #ffffff;
+}
+
+@media (max-width: 1024px) {
+  .hero { padding: 3rem 1.5rem; }
+  .hero-title { font-size: 2rem; }
+  .hero-right { flex: 0 0 360px; }
+  .pasos-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+  .navbar { padding: 1rem; }
+
+  .hero {
+    flex-direction: column;
+    padding: 2rem 1rem;
+    min-height: unset;
+    gap: 2rem;
+  }
+
+  .hero-left { max-width: 100%; }
+  .hero-title { font-size: 1.8rem; }
+  .hero-right { flex: none; width: 100%; }
+  .login-card { padding: 1.5rem; }
+
+  .salas-section { padding: 2rem 1rem; }
+  .salas-grid { grid-template-columns: 1fr; }
+
+  .proceso-section { padding: 2rem 1rem; }
+  .pasos-grid { grid-template-columns: repeat(2, 1fr); }
+
+  .footer {
+    grid-template-columns: 1fr;
+    padding: 2rem 1rem 1rem;
+    gap: 1.5rem;
+  }
+
+  .footer-bottom { grid-column: 1; }
+}
+
+@media (max-width: 480px) {
+  .hero-title { font-size: 1.5rem; }
+  .pasos-grid { grid-template-columns: 1fr; }
+  .section-title { font-size: 1.5rem; }
 }
