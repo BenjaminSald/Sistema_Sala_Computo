@@ -14,17 +14,17 @@ export class ReportesComponent implements OnInit {
   periodo = 'Abril 2026';
   sala    = 'Todas';
 
-  stats = { solicitudesAtendidas: 248, equiposDanados: 4 };
+stats = { solicitudesAtendidas: 0, equiposDanados: 0 };
 
-  usoDiario = [
-    { dia:'Lun', pct:72 }, { dia:'Mar', pct:88 }, { dia:'Mié', pct:95 },
-    { dia:'Jue', pct:90 }, { dia:'Vie', pct:65 }, { dia:'Sáb', pct:20 },
-  ];
+usoDiario = [
+  { dia:'Lun', pct:0 }, { dia:'Mar', pct:0 }, { dia:'Mié', pct:0 },
+  { dia:'Jue', pct:0 }, { dia:'Vie', pct:0 }, { dia:'Sáb', pct:0 },
+];
 
-  ocupacion = [
-    { nombre:'Sala 1', pct:93, horas:140 },
-    { nombre:'Sala 2', pct:78, horas:112 },
-  ];
+ocupacion = [
+  { nombre:'Sala 1', pct:0, horas:0 },
+  { nombre:'Sala 2', pct:0, horas:0 },
+];
 
   ngOnInit(): void {}
 }

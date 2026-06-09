@@ -21,13 +21,7 @@ export class SolicitudesComponent implements OnInit {
   filtroEstado = 'todas';
   filtroOrden  = 'reciente';
 
-  solicitudes: Solicitud[] = [
-    { id:'s1', iniciales:'PM', rolNombre:'Docente Dr. Pedro Martínez',  horario:'Sala 1 · Miércoles 14:00–16:00', materia:'Compiladores', grupo:'704', hace:'Hace 5 min',  estado:'aprobada',  horarioPreAsignado:true },
-    { id:'s2', iniciales:'SG', rolNombre:'Al. Sandra García Gomez',     horario:'Sala 2 · Jueves 07:00–09:00',    materia:'Algoritmos',   grupo:'204', hace:'Hace 30 min', estado:'aprobada' },
-    { id:'s3', iniciales:'LC', rolNombre:'Docente Lic. Laura Cruz',     horario:'Sala 1 · Viernes 10:00–12:00',   materia:'Diseño Web',   grupo:'704', hace:'Hace 1 hr',   estado:'aprobada',  horarioPreAsignado:true },
-    { id:'s4', iniciales:'JR', rolNombre:'Dr. Jorge Ruiz',              horario:'Sala A · Lunes 12:00–14:00',     materia:'Redes',        grupo:'404', hace:'Hace 20 min', estado:'pendiente', conflicto:'Conflicto con Materia: Prog' },
-    { id:'s5', iniciales:'MH', rolNombre:'Mtra. María Hdez',            horario:'Sala A · Lunes 12:00–13:00',     materia:'Prog.',        grupo:'',    hace:'Hace 40 min', estado:'pendiente', conflicto:'Conflicto con Materia: Redes', prioritaria:true, horarioPreAsignado:true },
-  ];
+  solicitudes: Solicitud[] = [];
 
   modalRechazoAbierto = false;
   comentarioRechazo   = '';
@@ -42,8 +36,8 @@ export class SolicitudesComponent implements OnInit {
   }
 
   get pendientes()  { return this.solicitudes.filter(s => s.estado === 'pendiente').length; }
-  get aprobadas()   { return this.solicitudes.filter(s => s.estado === 'aprobada').length + 12; }
-  get rechazadas()  { return this.solicitudes.filter(s => s.estado === 'rechazada').length + 3; }
+  get aprobadas()   { return this.solicitudes.filter(s => s.estado === 'aprobada').length ; }
+  get rechazadas()  { return this.solicitudes.filter(s => s.estado === 'rechazada').length ; }
 
   avatarColor(estado: string): string {
     const map: Record<string,string> = { aprobada:'#16a34a', rechazada:'#dc2626', pendiente:'#6b7280', cancelada:'#9ca3af' };

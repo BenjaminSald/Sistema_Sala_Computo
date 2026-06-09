@@ -23,15 +23,7 @@ export class ConfiguracionComponent implements OnInit {
     { id:'sala2', nombre:'Sala B — Edificio de Ciencias',   edificio:'Ciencias',   equipos:25, capacidad:28, activa:true },
   ];
 
-  equipos: Equipo[] = [
-    { id:'eq01', nombre:'Máquina 01', so:'Windows', tipo:'Escritorio', salaId:'sala1', estado:'activo' },
-    { id:'eq02', nombre:'Máquina 02', so:'Windows', tipo:'Escritorio', salaId:'sala1', estado:'activo' },
-    { id:'eq03', nombre:'Máquina 03', so:'Windows', tipo:'Escritorio', salaId:'sala1', estado:'dañado' },
-    { id:'eq04', nombre:'Máquina 04', so:'Windows', tipo:'Escritorio', salaId:'sala1', estado:'activo' },
-    { id:'eq05', nombre:'Máquina 05', so:'Linux',   tipo:'Escritorio', salaId:'sala2', estado:'activo' },
-    { id:'eq06', nombre:'Máquina 06', so:'Windows', tipo:'Escritorio', salaId:'sala2', estado:'activo' },
-    { id:'eq07', nombre:'Máquina 07', so:'Windows', tipo:'Escritorio', salaId:'sala2', estado:'dañado' },
-  ];
+  equipos: Equipo[] = [];
 
   get equiposMostrados(): Equipo[] {
     return this.mostrandoTodos ? this.equipos : this.equipos.slice(0, 2);

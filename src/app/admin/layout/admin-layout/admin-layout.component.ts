@@ -14,7 +14,7 @@ import { AdminNavbarComponent }  from '../admin-navbar/admin-navbar.component';
 })
 export class AdminLayoutComponent implements OnInit {
   paginaActiva = 'dashboard';
-  solicitudesPendientes = 5;
+  solicitudesPendientes = 0;
 
   constructor(private router: Router) {}
 

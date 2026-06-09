@@ -13,14 +13,10 @@ interface ActividadItem { titulo: string; detalle: string; tiempo: string; color
   styleUrls: ['./dashboard.component.css']
 })
 export class DashboardComponent implements OnInit {
-  metricas: Metrica = { salas: 2, disponibles: 2, solicitudesNuevas: 5, equipos: 56 };
-  solicitudesPendientes = 5;
+  metricas: Metrica = { salas: 2, disponibles: 2, solicitudesNuevas: 0, equipos: 0 };
+  solicitudesPendientes = 0;
 
-  actividad: ActividadItem[] = [
-    { titulo: 'Nueva solicitud',    detalle: 'Sala 1  Mié 14:00–15:00 · Máquina 03', tiempo: 'Hace 5 min',  color: '#E8A020' },
-    { titulo: 'Solicitud aprobada', detalle: 'Sala 2  Jue 9:00–10:30 · Sala completa', tiempo: 'Hace 20 min', color: '#22c55e' },
-    { titulo: 'Solicitud rechazada',detalle: 'Sala 2  Jue 9:00–10:00 · Máquina 17',  tiempo: 'Hoy 08:32',   color: '#ef4444' },
-  ];
+  actividad: ActividadItem[] = [];
 
   ngOnInit(): void {}
 }
