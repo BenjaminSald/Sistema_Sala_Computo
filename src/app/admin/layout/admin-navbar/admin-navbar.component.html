@@ -1,0 +1,14 @@
+<!-- admin/layout/admin-navbar/admin-navbar.component.html -->
+<header class="topbar">
+  <span class="topbar-title">{{ titulo }}</span>
+
+  <div class="topbar-right">
+    <!-- Badge de solicitudes pendientes -->
+    <button class="notif-badge" (click)="irSolicitudes.emit()">
+      {{ solicitudesPendientes }} solicitudes pendientes
+    </button>
+
+    <!-- Avatar del administrador -->
+    <div class="topbar-avatar" title="Administrador">AD</div>
+  </div>
+</header>

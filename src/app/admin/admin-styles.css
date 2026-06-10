@@ -1,0 +1,150 @@
+/* ============================================================
+   UNISTMO — Gestión de Salas de Cómputo
+   Admin Shared Styles
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+  --primary: #7B1C2E;
+  --primary-dark: #5a1320;
+  --primary-light: #9e2439;
+  --accent-gold: #E8A020;
+  --sidebar-bg: #1a0a0f;
+  --sidebar-width: 64px;
+  --topbar-h: 52px;
+
+  --status-active: #22c55e;
+  --status-pending: #f59e0b;
+  --status-free: #e5e7eb;
+  --status-rejected: #ef4444;
+
+  --bg: #f5f4f2;
+  --surface: #ffffff;
+  --border: #e2e0dd;
+  --text: #1a1817;
+  --text-muted: #6b6560;
+  --text-light: #9a958f;
+
+  --shadow-sm: 0 1px 3px rgba(0,0,0,.08);
+  --shadow-md: 0 4px 12px rgba(0,0,0,.1);
+  --radius: 8px;
+  --radius-lg: 12px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Space Grotesk', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #ccc; border-radius: 3px; }
+
+/* ── Utilities ── */
+.badge-pending  { background:#fff8e6; color:#b45309; border:1px solid #f59e0b; border-radius:20px; padding:2px 10px; font-size:12px; font-weight:600; }
+.badge-approved { background:#f0fdf4; color:#166534; border:1px solid #22c55e; border-radius:20px; padding:2px 10px; font-size:12px; font-weight:600; }
+.badge-rejected { background:#fef2f2; color:#991b1b; border:1px solid #ef4444; border-radius:20px; padding:2px 10px; font-size:12px; font-weight:600; }
+
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius);
+  padding: 8px 18px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .2s;
+}
+.btn-primary:hover { background: var(--primary-dark); }
+
+.btn-secondary {
+  background: #f1efec;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 8px 18px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background .2s;
+}
+.btn-secondary:hover { background: #e5e2de; }
+
+.btn-approve {
+  background:#f0fdf4; color:#166534; border:1px solid #22c55e;
+  border-radius:6px; padding:6px 16px; font-size:13px; font-weight:600;
+  cursor:pointer; font-family:inherit; transition: background .15s;
+}
+.btn-approve:hover { background:#dcfce7; }
+
+.btn-reject {
+  background:#fef2f2; color:#991b1b; border:1px solid #ef4444;
+  border-radius:6px; padding:6px 16px; font-size:13px; font-weight:600;
+  cursor:pointer; font-family:inherit; transition: background .15s;
+}
+.btn-reject:hover { background:#fee2e2; }
+
+.btn-cancel {
+  background:#f5f4f2; color:#6b6560; border:1px solid var(--border);
+  border-radius:6px; padding:6px 16px; font-size:13px; font-weight:500;
+  cursor:pointer; font-family:inherit;
+}
+
+/* ── Modal ── */
+.modal-overlay {
+  position:fixed; inset:0; background:rgba(0,0,0,.45);
+  display:flex; align-items:center; justify-content:center;
+  z-index:1000;
+}
+.modal-box {
+  background:#fff; border-radius:var(--radius-lg);
+  padding:32px; width:560px; max-width:95vw;
+  box-shadow: 0 20px 60px rgba(0,0,0,.2);
+}
+.modal-box h2 { font-size:20px; font-weight:700; margin-bottom:20px; }
+
+.form-group { margin-bottom:14px; }
+.form-group label {
+  display:block; font-size:11px; font-weight:600;
+  text-transform:uppercase; letter-spacing:.06em;
+  color:var(--text-muted); margin-bottom:5px;
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width:100%; padding:10px 12px;
+  border:1px solid var(--border); border-radius:var(--radius);
+  font-family:inherit; font-size:14px; background:#f9f8f7;
+  transition: border-color .2s;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline:none; border-color:var(--primary); background:#fff;
+}
+.form-group textarea { resize:vertical; min-height:80px; }
+
+.form-row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+/* Agrega esto al final de admin-styles.css o en el CSS del componente correspondiente */
+  
+  /* Mensajes de error en formularios */
+  .field-error {
+    color: #dc2626;
+    font-size: 12px;
+    margin-top: 4px;
+  }
+  
+  /* Asegura que los inputs con error tengan borde rojo */
+  input.ng-invalid.ng-touched,
+  select.ng-invalid.ng-touched {
+    border-color: #dc2626;
+  }

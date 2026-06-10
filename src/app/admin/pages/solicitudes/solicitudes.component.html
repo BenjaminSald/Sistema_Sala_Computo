@@ -1,0 +1,127 @@
+<!-- admin/pages/solicitudes/solicitudes.component.html -->
+<!-- REEMPLAZA tu archivo completo con este -->
+
+<div class="page-header">
+  <div>
+    <h1>Gestión de solicitudes</h1>
+    <div class="sub">
+      Solicitudes pendientes · {{ pendientes }} por revisar · {{ aprobadas }} aprobadas este mes
+    </div>
+  </div>
+</div>
+
+<!-- Error de conexión -->
+<div *ngIf="errorMsg" style="background:#fee2e2;color:#dc2626;padding:12px 16px;border-radius:8px;margin-bottom:16px;">
+  ⚠️ {{ errorMsg }}
+</div>
+<div *ngIf="cargando" style="color:#6b7280;padding:16px;">Cargando solicitudes...</div>
+
+<div class="content">
+
+  <!-- Badges de resumen -->
+  <div class="sol-stats">
+    <div class="sol-stat pend">{{ pendientes }} pendientes</div>
+    <div class="sol-stat appr">{{ aprobadas }} aprobadas</div>
+    <div class="sol-stat rej">{{ rechazadas }} rechazadas</div>
+  </div>
+
+  <!-- Filtros -->
+  <div class="sol-filters">
+    <div class="sol-filter">
+      <select [(ngModel)]="filtroEstado">
+        <option value="todas">Todas ∨</option>
+        <option value="pendiente">Pendientes</option>
+        <option value="aprobada">Aprobadas</option>
+        <option value="rechazada">Rechazadas</option>
+      </select>
+    </div>
+    <div class="sol-filter">
+      <select [(ngModel)]="filtroOrden">
+        <option value="reciente">Más recientes ∨</option>
+        <option value="antigua">Más antiguas</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Lista de solicitudes -->
+  <div class="sol-list">
+    <div class="sol-item"
+         *ngFor="let s of solicitudesFiltradas"
+         [id]="'sol-' + s.id">
+
+      <!-- Avatar -->
+      <div class="sol-avatar"
+           [style.background]="avatarColor(s.estado)">
+        {{ s.iniciales }}
+      </div>
+
+      <!-- Info -->
+      <div class="sol-body">
+        <div class="sol-title">
+          {{ s.rolNombre }} — {{ s.horario }}
+        </div>
+        <div class="sol-meta">
+          Materia: {{ s.materia }} · Grupo {{ s.grupo || '—' }} · {{ s.hace }}
+        </div>
+        <div class="sol-pre" *ngIf="s.horarioPreAsignado">
+          Horario Pre-Asignado
+        </div>
+      </div>
+
+      <!-- Conflicto -->
+      <div class="sol-conflict" *ngIf="s.conflicto">
+        {{ s.conflicto }}
+        <span class="prio" *ngIf="s.prioritaria">PRIORITARIA</span>
+      </div>
+
+      <!-- Acciones según estado -->
+      <div class="sol-actions">
+        <!-- PENDIENTE -->
+        <ng-container *ngIf="s.estado === 'pendiente'">
+          <button class="btn-approve"   (click)="aprobar(s.id!)">✓ Aprobar</button>
+          <button class="btn-reject-s"  (click)="abrirRechazo(s.id!)">✗ Rechazar</button>
+          <div class="status-dot sd-amber"></div>
+        </ng-container>
+
+        <!-- APROBADA -->
+        <ng-container *ngIf="s.estado === 'aprobada'">
+          <button class="btn-cancel-s" (click)="cancelar(s.id!)">Cancelar</button>
+          <span class="status-approved">Aprobada</span>
+          <div class="status-dot sd-gray"></div>
+        </ng-container>
+
+        <!-- RECHAZADA -->
+        <ng-container *ngIf="s.estado === 'rechazada'">
+          <span class="status-rejected">Rechazada</span>
+          <div class="status-dot sd-gray"></div>
+        </ng-container>
+      </div>
+    </div>
+
+    <!-- Lista vacía -->
+    <div *ngIf="!cargando && solicitudesFiltradas.length === 0"
+         style="text-align:center;padding:32px;color:#9ca3af;">
+      No hay solicitudes para mostrar.
+    </div>
+  </div>
+</div>
+
+<!-- ══ MODAL: RECHAZO ══ -->
+<div class="overlay" *ngIf="modalRechazoAbierto" (click)="cerrarRechazo()">
+  <div class="modal reject-modal" (click)="$event.stopPropagation()">
+    <h2>Rechazo de Solicitud</h2>
+    <div class="label">COMENTARIOS *</div>
+    <textarea [(ngModel)]="comentarioRechazo"
+              placeholder="Ej. Conflicto con Materia Prioritaria">
+    </textarea>
+    <!-- Validación del comentario -->
+    <div *ngIf="errorComentario"
+         style="color:#dc2626;font-size:13px;margin-top:4px;">
+      {{ errorComentario }}
+    </div>
+    <div class="reject-footer">
+      <button class="btn-close-m" (click)="cerrarRechazo()">Cancelar</button>
+      <button class="btn-save"    (click)="confirmarRechazo()">Rechazar</button>
+    </div>
+  </div>
+</div>

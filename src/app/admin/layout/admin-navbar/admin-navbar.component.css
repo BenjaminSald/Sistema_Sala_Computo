@@ -1,0 +1,54 @@
+/* admin/layout/admin-navbar/admin-navbar.component.css */
+
+.topbar {
+  height: 52px;
+  background: #7B1C2E;
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  flex-shrink: 0;
+  gap: 16px;
+}
+
+.topbar-title {
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  flex: 1;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.notif-badge {
+  background: #E8A020;
+  color: #1a0a0f;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 14px;
+  border-radius: 20px;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  transition: opacity .15s;
+}
+.notif-badge:hover { opacity: .85; }
+
+.topbar-avatar {
+  width: 32px;
+  height: 32px;
+  background: #9e2439;
+  border: 2px solid rgba(255,255,255,.3);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  user-select: none;
+}

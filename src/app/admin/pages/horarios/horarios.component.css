@@ -1,0 +1,255 @@
+/* admin/pages/horarios/horarios.component.css */
+
+.page-wrapper {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.page-header {
+  background: #7B1C2E;
+  color: #fff;
+  padding: 20px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+.page-header h1 { font-size: 18px; font-weight: 700; }
+.week-label { font-size: 13px; opacity: .8; }
+
+/* ── Toolbar ── */
+.horarios-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 28px;
+  background: #fff;
+  border-bottom: 1px solid #e2e0db;
+  flex-shrink: 0;
+}
+.sala-tabs { display: flex; gap: 8px; }
+.sala-tab {
+  padding: 8px 28px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1.5px solid #7B1C2E;
+  font-family: inherit;
+  transition: all .18s;
+  background: #fff;
+  color: #7B1C2E;
+}
+.sala-tab.active {
+  background: #E8A020;
+  color: #1a0a0f;
+  border-color: #E8A020;
+}
+
+.btn-primary {
+  background: #7B1C2E;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 9px 20px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .18s;
+}
+.btn-primary:hover { background: #5a1220; }
+
+.cal-info {
+  font-size: 12px;
+  color: #706b65;
+  padding: 7px 28px;
+  background: #fff;
+  border-bottom: 1px solid #e2e0db;
+  flex-shrink: 0;
+}
+
+/* ── Calendario ── */
+.calendar-scroll { flex: 1; overflow: auto; }
+.calendar {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  min-width: 700px;
+}
+.calendar th {
+  font-size: 11px;
+  font-weight: 700;
+  color: #706b65;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  padding: 10px 8px;
+  text-align: center;
+  border-bottom: 2px solid #e2e0db;
+  border-right: 1px solid #e2e0db;
+  position: sticky;
+  top: 0;
+  background: #fff;
+  z-index: 10;
+}
+.calendar th.today { color: #7B1C2E; }
+.calendar th.time-col { width: 72px; }
+.calendar td {
+  border-right: 1px solid #e2e0db;
+  border-bottom: 1px solid #e2e0db;
+  vertical-align: top;
+  padding: 4px;
+  height: 80px;
+  cursor: pointer;
+  transition: background .15s;
+}
+.calendar td.time-cell {
+  background: #fafaf9;
+  font-size: 11px;
+  font-weight: 600;
+  color: #a09a93;
+  text-align: right;
+  padding: 8px 10px 0 0;
+  cursor: default;
+  width: 72px;
+}
+.calendar td.has-block { cursor: default; }
+.calendar td:not(.time-cell):not(.has-block):hover { background: #fdf5f6; }
+
+.cal-block {
+  border-radius: 6px;
+  padding: 7px 9px;
+  height: 100%;
+  font-size: 12px;
+  line-height: 1.35;
+  overflow: hidden;
+}
+.cal-block.sala-completa { background: #dbeafe; color: #1e40af; }
+.cal-block.individual    { background: #fef9c3; color: #92400e; }
+
+.cb-mat { font-weight: 700; font-size: 12px; }
+.cb-doc { font-size: 11px; opacity: .8; margin-top: 2px; }
+
+/* ── Leyenda ── */
+.cal-legend {
+  display: flex;
+  gap: 20px;
+  padding: 10px 28px;
+  background: #fff;
+  border-top: 1px solid #e2e0db;
+  font-size: 12px;
+  font-weight: 500;
+  flex-shrink: 0;
+}
+.leg-item { display: flex; align-items: center; gap: 6px; }
+.leg-box { width: 14px; height: 14px; border-radius: 3px; border: 1px solid #e2e0db; }
+.lb-sala { background: #dbeafe; }
+.lb-ind  { background: #fef9c3; }
+.lb-free { background: #fff; }
+
+/* ── Modal ── */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+.modal {
+  background: #fff;
+  border-radius: 12px;
+  padding: 32px;
+  width: 580px;
+  max-width: 95vw;
+  box-shadow: 0 16px 50px rgba(0,0,0,.18);
+  animation: slideUp .2s ease;
+}
+@keyframes slideUp {
+  from { transform: translateY(16px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+.modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+.modal-header h2 { font-size: 18px; font-weight: 700; }
+.modal-sub { font-size: 13px; color: #706b65; margin-bottom: 20px; }
+
+.modal-type-side { text-align: right; }
+.type-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: #706b65; margin-bottom: 5px; }
+.type-toggle { display: flex; gap: 0; justify-content: flex-end; }
+.type-btn {
+  width: 28px;
+  height: 20px;
+  border: 1.5px solid #ccc;
+  cursor: pointer;
+  font-size: 10px;
+  background: #f0ede9;
+  transition: all .15s;
+}
+.type-btn:first-child { border-radius: 4px 0 0 4px; }
+.type-btn:last-child  { border-radius: 0 4px 4px 0; border-left: none; }
+.type-btn.green { background: #22c55e; border-color: #22c55e; }
+.type-btn.red   { background: #ef4444; border-color: #ef4444; }
+
+.time-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+.time-display {
+  padding: 11px 14px;
+  background: #1a1815;
+  color: #fff;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.fg { margin-bottom: 14px; }
+.fg label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  color: #706b65;
+  margin-bottom: 5px;
+}
+.fg input, .fg select {
+  width: 100%;
+  padding: 11px 14px;
+  background: #f7f5f2;
+  border: 1.5px solid #e2e0db;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 14px;
+  color: #1a1815;
+  transition: border-color .18s;
+}
+.fg input:focus, .fg select:focus {
+  outline: none;
+  border-color: #7B1C2E;
+  background: #fff;
+}
+
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+
+.totalidad-btn {
+  padding: 10px 14px;
+  background: #1a1815;
+  color: #fff;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.totalidad-btn.no-aplica { background: #1a1815; }
+
+.modal-footer { display: flex; gap: 10px; margin-top: 20px; }
+.btn-secondary {
+  flex: 1; padding: 12px;
+  background: #f0ede9; color: #706b65;
+  border: none; border-radius: 8px;
+  font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer;
+}

@@ -1,0 +1,129 @@
+/* admin/pages/reportes/reportes.component.css */
+
+.page-header {
+  background: #7B1C2E;
+  color: #fff;
+  padding: 20px 28px;
+}
+.page-header h1 { font-size: 18px; font-weight: 700; }
+
+.content { padding: 24px 28px; }
+
+/* Filtros */
+.rep-filters { display: flex; gap: 16px; margin-bottom: 22px; }
+.rep-filter { display: flex; flex-direction: column; gap: 4px; }
+.rep-filter label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  color: #706b65;
+}
+.rep-filter select {
+  padding: 9px 16px;
+  background: #1a1815;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Métricas */
+.rep-metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+.rep-metric {
+  background: #fff;
+  border-radius: 12px;
+  padding: 22px 26px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.07);
+}
+.rep-metric .big {
+  font-size: 42px;
+  font-weight: 800;
+  color: #7B1C2E;
+  line-height: 1;
+}
+.rep-metric .lbl {
+  font-size: 13px;
+  color: #706b65;
+  margin-top: 5px;
+}
+
+/* Gráfica barras */
+.chart-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.07);
+  margin-bottom: 18px;
+}
+.chart-card h3 {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: #706b65;
+  margin-bottom: 20px;
+}
+
+.bar-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  height: 160px;
+  padding-bottom: 26px;
+  position: relative;
+}
+.bar-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  height: 100%;
+  justify-content: flex-end;
+}
+.bar-val { font-size: 11px; font-weight: 700; color: #7B1C2E; }
+.bar {
+  width: 100%;
+  border-radius: 6px 6px 0 0;
+  background: #7B1C2E;
+  min-height: 4px;
+}
+.bar.low { background: #e8a0b0; }
+.bar-label-d { font-size: 11px; font-weight: 600; color: #706b65; }
+
+/* Ocupación */
+.occ-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.07);
+}
+.occ-card h3 {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: #706b65;
+  margin-bottom: 16px;
+}
+.occ-row { margin-bottom: 16px; }
+.occ-row:last-child { margin-bottom: 0; }
+.occ-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 7px;
+}
+.occ-pct { color: #706b65; font-weight: 500; }
+.occ-bar-bg { background: #f0ede9; border-radius: 99px; height: 10px; overflow: hidden; }
+.occ-bar-fill { height: 100%; background: #7B1C2E; border-radius: 99px; transition: width .5s; }

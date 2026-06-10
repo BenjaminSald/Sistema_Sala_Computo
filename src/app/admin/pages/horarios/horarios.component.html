@@ -1,0 +1,135 @@
+<!-- admin/pages/horarios/horarios.component.html -->
+<div class="page-wrapper">
+
+  <!-- Header -->
+  <div class="page-header">
+    <h1>Disponibilidad y registro de horarios</h1>
+    <span class="week-label">Abr 21–25</span>
+  </div>
+
+  <!-- Toolbar: tabs de sala + botón -->
+  <div class="horarios-toolbar">
+    <div class="sala-tabs">
+      <button class="sala-tab" [class.active]="salaActual === 'sala1'" (click)="selectSala('sala1')">Sala 1</button>
+      <button class="sala-tab" [class.active]="salaActual === 'sala2'" (click)="selectSala('sala2')">Sala 2</button>
+    </div>
+    <button class="btn-primary" (click)="abrirModal()">+ Registrar horario</button>
+  </div>
+
+  <!-- Info bar -->
+  <div class="cal-info">
+    {{ salaActual === 'sala1' ? 'Sala 1 — Salón · 30 equipos' : 'Sala 2 — Salón · 25 equipos' }}
+    · Click en celda libre para registrar horario
+  </div>
+
+  <!-- Tabla calendario -->
+  <div class="calendar-scroll">
+    <table class="calendar">
+      <thead>
+        <tr>
+          <th class="time-col"></th>
+          <th *ngFor="let dia of diasSemana; let i = index" [class.today]="i === 3">
+            {{ dia }}
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let hora of horasGrid">
+          <td class="time-cell">{{ hora }}</td>
+          <td *ngFor="let dia of [0,1,2,3,4]"
+              [class.has-block]="getBloque(dia, hora)"
+              (click)="!getBloque(dia, hora) && abrirModalConSlot(dia, hora)">
+            <div *ngIf="getBloque(dia, hora) as b"
+                 class="cal-block"
+                 [class.sala-completa]="b.tipo === 'sala-completa'"
+                 [class.individual]="b.tipo === 'individual'">
+              <div class="cb-mat">{{ b.materia }}</div>
+              <div class="cb-doc">{{ b.docente }}</div>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Leyenda -->
+  <div class="cal-legend">
+    <div class="leg-item"><div class="leg-box lb-sala"></div> Apartado en totalidad</div>
+    <div class="leg-item"><div class="leg-box lb-ind"></div> Presencia estudiantil en Sala (individual)</div>
+    <div class="leg-item"><div class="leg-box lb-free"></div> Libre</div>
+  </div>
+
+</div>
+
+<!-- ══ MODAL: REGISTRAR HORARIO ══ -->
+<div class="overlay" *ngIf="modalAbierto" (click)="cerrarModal()">
+  <div class="modal" (click)="$event.stopPropagation()">
+
+    <div class="modal-header">
+      <div>
+        <h2>Registrar horario</h2>
+        <div class="modal-sub">{{ modalSub }}</div>
+      </div>
+      <div class="modal-type-side">
+        <div class="type-label">Registro para Docente/Administrativo</div>
+        <div class="type-toggle">
+          <button class="type-btn" [class.green]="tipoRegistro === 'sala'"
+                  (click)="setTipo('sala')"></button>
+          <button class="type-btn" [class.red]="tipoRegistro === 'individual'"
+                  (click)="setTipo('individual')"></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="time-row">
+      <div class="fg">
+        <label>Hora Inicio</label>
+        <div class="time-display">{{ slotHora | formatHora }}</div>
+      </div>
+      <div class="fg">
+        <label>Hora Fin</label>
+        <div class="time-display">{{ slotHoraFin | formatHora }}</div>
+      </div>
+    </div>
+
+    <div class="fg">
+      <label>Materia</label>
+      <input type="text" [(ngModel)]="form.materia" placeholder="Ej: Bases de Datos">
+    </div>
+
+    <div class="fg" *ngIf="tipoRegistro === 'sala'">
+      <label>Docente</label>
+      <input type="text" [(ngModel)]="form.docente" placeholder="Ej: Dr. Juan Martínez">
+    </div>
+
+    <div class="row2">
+      <div class="fg">
+        <label>Grupo</label>
+        <input type="text" [(ngModel)]="form.grupo" placeholder="Ej: 404">
+      </div>
+    </div>
+
+    <!-- Totalidad / Máquina -->
+    <div class="row2" *ngIf="tipoRegistro === 'sala'">
+      <div class="fg">
+        <label>Totalidad de Sala</label>
+        <div class="totalidad-btn">Aplica</div>
+      </div>
+    </div>
+    <div class="row2" *ngIf="tipoRegistro === 'individual'">
+      <div class="fg">
+        <label>Totalidad de Sala</label>
+        <div class="totalidad-btn no-aplica">No aplica</div>
+      </div>
+      <div class="fg">
+        <label>Máquina</label>
+        <input type="text" [(ngModel)]="form.maquina" placeholder="Ej: 09">
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn-secondary" (click)="cerrarModal()">Cancelar</button>
+      <button class="btn-primary" (click)="guardarHorario()">Guardar horario</button>
+    </div>
+  </div>
+</div>

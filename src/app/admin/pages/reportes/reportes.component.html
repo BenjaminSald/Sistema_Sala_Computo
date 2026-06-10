@@ -1,0 +1,66 @@
+<!-- admin/pages/reportes/reportes.component.html -->
+<div class="page-header">
+  <h1>Reportes y estadísticas</h1>
+</div>
+
+<div class="content">
+
+  <!-- Filtros -->
+  <div class="rep-filters">
+    <div class="rep-filter">
+      <label>PERÍODO</label>
+      <select [(ngModel)]="periodo">
+        <option>Abril 2026</option>
+        <option>Marzo 2026</option>
+        <option>Febrero 2026</option>
+      </select>
+    </div>
+    <div class="rep-filter">
+      <label>SALA</label>
+      <select [(ngModel)]="sala">
+        <option>Todas</option>
+        <option>Sala 1</option>
+        <option>Sala 2</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Métricas grandes -->
+  <div class="rep-metrics">
+    <div class="rep-metric">
+      <div class="big">{{ stats.solicitudesAtendidas }}</div>
+      <div class="lbl">Solicitudes atendidas</div>
+    </div>
+    <div class="rep-metric">
+      <div class="big">{{ stats.equiposDanados }}</div>
+      <div class="lbl">Equipos dañados</div>
+    </div>
+  </div>
+
+  <!-- Gráfica de barras por día -->
+  <div class="chart-card">
+    <h3>Uso por día de la semana (%)</h3>
+    <div class="bar-chart">
+      <div class="bar-col" *ngFor="let d of usoDiario">
+        <div class="bar-val">{{ d.pct }}%</div>
+        <div class="bar" [class.low]="d.pct < 30" [style.height.%]="d.pct"></div>
+        <div class="bar-label-d">{{ d.dia }}</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ocupación por sala -->
+  <div class="occ-card">
+    <h3>Ocupación por sala</h3>
+    <div class="occ-row" *ngFor="let s of ocupacion">
+      <div class="occ-head">
+        <span>{{ s.nombre }}</span>
+        <span class="occ-pct">{{ s.pct }}% · {{ s.horas }} hrs</span>
+      </div>
+      <div class="occ-bar-bg">
+        <div class="occ-bar-fill" [style.width.%]="s.pct"></div>
+      </div>
+    </div>
+  </div>
+
+</div>

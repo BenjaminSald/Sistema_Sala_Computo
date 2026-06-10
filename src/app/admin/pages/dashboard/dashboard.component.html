@@ -1,0 +1,45 @@
+<!-- admin/pages/dashboard/dashboard.component.html -->
+<div class="page-header">
+  <div>
+    <h1>Buenos días, Administrador</h1>
+    <div class="sub">Viernes 25 de abril</div>
+  </div>
+</div>
+
+<div class="content">
+  <!-- ── Métricas ── -->
+  <div class="metric-grid">
+    <div class="metric-card">
+      <div class="metric-dot" style="background:#333"></div>
+      <div class="metric-num">{{ metricas.salas }}</div>
+      <div class="metric-label">Salas registradas</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-dot" style="background:#22c55e"></div>
+      <div class="metric-num green">{{ metricas.disponibles }}</div>
+      <div class="metric-label">Disponibles ahora</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-dot gold"></div>
+      <div class="metric-num gold">{{ metricas.solicitudesNuevas }}</div>
+      <div class="metric-label">Solicitudes nuevas</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-dot crimson"></div>
+      <div class="metric-num crimson">{{ metricas.equipos }}</div>
+      <div class="metric-label">Equipos totales</div>
+    </div>
+  </div>
+
+  <!-- ── Actividad reciente ── -->
+  <div class="activity-card">
+    <h3>Actividad general reciente</h3>
+    <div class="activity-item" *ngFor="let item of actividad">
+      <div class="activity-dot" [style.background]="item.color"></div>
+      <div class="activity-text">
+        <strong>{{ item.titulo }}</strong> — {{ item.detalle }}
+      </div>
+      <div class="activity-time">{{ item.tiempo }}</div>
+    </div>
+  </div>
+</div>

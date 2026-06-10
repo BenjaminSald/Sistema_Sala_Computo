@@ -1,0 +1,28 @@
+<!-- admin/layout/admin-layout/admin-layout.component.html -->
+<!-- Shell principal del módulo admin: sidebar + topbar + router-outlet -->
+<div class="admin-shell">
+
+  <!-- SIDEBAR -->
+  <app-admin-sidebar
+    [paginaActiva]="paginaActiva"
+    [solicitudesPendientes]="solicitudesPendientes"
+    (navegacion)="onNavegar($event)">
+  </app-admin-sidebar>
+
+  <!-- MAIN -->
+  <div class="admin-main">
+
+    <!-- TOPBAR -->
+    <app-admin-navbar
+      [titulo]="'UNISTMO · Gestión de Salas — Administrador'"
+      [solicitudesPendientes]="solicitudesPendientes"
+      (irSolicitudes)="onNavegar('solicitudes')">
+    </app-admin-navbar>
+
+    <!-- CONTENIDO DINÁMICO (páginas) -->
+    <div class="admin-page-area">
+      <router-outlet></router-outlet>
+    </div>
+
+  </div>
+</div>
