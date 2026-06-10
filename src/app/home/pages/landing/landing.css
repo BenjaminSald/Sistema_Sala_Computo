@@ -45,13 +45,11 @@
 
 /* HERO */
 .hero {
+  min-height: 100vh;
   display: flex;
-  align-items: center;
+  align-items: center;   /* ← centra verticalmente */
   justify-content: space-between;
-  background: var(--vino);
-  padding: 20rem;
-  gap: 2rem;
-  min-height: 85vh;
+  padding: 60px 80px;
 }
 
 .hero-left {
@@ -462,4 +460,31 @@
   .hero-title { font-size: 1.5rem; }
   .pasos-grid { grid-template-columns: 1fr; }
   .section-title { font-size: 1.5rem; }
+}
+/* ── Agrega esto al FINAL de landing.css ── */
+ 
+.login-error {
+  background: #fee2e2;
+  color: #dc2626;
+  font-size: 13px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  border: 1px solid #fca5a5;
+}
+ 
+.login-hint {
+  background: #f0f9ff;
+  color: #0369a1;
+  font-size: 11px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  margin-top: 10px;
+  line-height: 1.6;
+  border: 1px solid #bae6fd;
+}
+ 
+.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
